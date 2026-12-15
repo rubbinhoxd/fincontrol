@@ -28,6 +28,24 @@ public class EmailService {
     @Value("${app.frontend-url:https://savey.com.br}")
     private String frontendUrl;
 
+    @Value("${app.contact.email:fracicorubens@yahoo.com}")
+    private String contactEmail;
+
+    @Value("${app.contact.cnpj:57.443.726/0001-16}")
+    private String cnpj;
+
+    /** Linhas de rodapé legal, inseridas em todo email transacional. Texto bem discreto. */
+    private String legalFooter() {
+        return """
+                <p style="margin:6px 0 0;color:#9CA3AF;font-size:11px;line-height:1.5;">
+                  CNPJ %s
+                </p>
+                <p style="margin:2px 0 0;color:#9CA3AF;font-size:11px;line-height:1.5;">
+                  Contato: <a href="mailto:%s" style="color:#9CA3AF;text-decoration:underline;">%s</a>
+                </p>
+                """.formatted(cnpj, contactEmail, contactEmail);
+    }
+
     public void sendVerificationEmail(String toEmail, String toName, String token) {
         String link = frontendUrl + "/verify-email?token=" + token;
         send(toEmail, "Confirme seu email — Savey", buildVerificationHtml(toName, link), "verificacao");
@@ -114,6 +132,7 @@ public class EmailService {
                               Não quer mais receber esses lembretes?
                               <a href="%s" style="color:#10B981;text-decoration:underline;">Desativar</a>
                             </p>
+                            %s
                           </td>
                         </tr>
                       </table>
@@ -124,7 +143,8 @@ public class EmailService {
                 """.formatted(
                         name != null && !name.isBlank() ? ", " + name.split(" ")[0] : "",
                         dashboardLink,
-                        unsubscribeLink
+                        unsubscribeLink,
+                        legalFooter()
                 );
     }
 
@@ -169,6 +189,7 @@ public class EmailService {
                             <p style="margin:0;color:#9CA3AF;font-size:12px;">
                               Savey &middot; Controle financeiro pessoal
                             </p>
+                            %s
                           </td>
                         </tr>
                       </table>
@@ -178,7 +199,8 @@ public class EmailService {
                 </html>
                 """.formatted(
                         name != null && !name.isBlank() ? ", " + name.split(" ")[0] : "",
-                        link, link, link
+                        link, link, link,
+                        legalFooter()
                 );
     }
 
@@ -223,6 +245,7 @@ public class EmailService {
                             <p style="margin:0;color:#9CA3AF;font-size:12px;">
                               Savey &middot; Controle financeiro pessoal
                             </p>
+                            %s
                           </td>
                         </tr>
                       </table>
@@ -234,7 +257,8 @@ public class EmailService {
                         name != null && !name.isBlank() ? ", " + name.split(" ")[0] : "",
                         link,
                         link,
-                        link
+                        link,
+                        legalFooter()
                 );
     }
 }

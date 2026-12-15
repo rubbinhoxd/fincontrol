@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { CheckCircle2, XCircle, Loader2 } from 'lucide-react';
 import { verifyEmail } from '../api/auth';
+import PublicFooter from '../components/layout/PublicFooter';
 
 type Status = 'loading' | 'success' | 'error';
 
@@ -98,6 +99,8 @@ export default function VerifyEmail() {
           Ir pro login
         </Link>
       </div>
+
+      <PublicFooter />
     </div>
   );
 }

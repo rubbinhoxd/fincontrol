@@ -3,6 +3,7 @@ import type { FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { MailCheck, Loader2 } from 'lucide-react';
 import { forgotPassword } from '../api/auth';
+import PublicFooter from '../components/layout/PublicFooter';
 
 export default function ForgotPassword() {
   const [email, setEmail] = useState('');
@@ -122,6 +123,8 @@ export default function ForgotPassword() {
           </Link>
         </p>
       </div>
+
+      <PublicFooter />
     </div>
   );
 }

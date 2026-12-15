@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { BellOff, Loader2, XCircle } from 'lucide-react';
 import { unsubscribe } from '../api/notifications';
+import PublicFooter from '../components/layout/PublicFooter';
 
 type Status = 'loading' | 'success' | 'error';
 
@@ -90,6 +91,8 @@ export default function Unsubscribe() {
           Ir pro login
         </Link>
       </div>
+
+      <PublicFooter />
     </div>
   );
 }

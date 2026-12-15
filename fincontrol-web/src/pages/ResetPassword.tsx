@@ -3,6 +3,7 @@ import type { FormEvent } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { CheckCircle2, Loader2, KeyRound } from 'lucide-react';
 import { resetPassword } from '../api/auth';
+import PublicFooter from '../components/layout/PublicFooter';
 
 export default function ResetPassword() {
   const [searchParams] = useSearchParams();
@@ -161,6 +162,8 @@ export default function ResetPassword() {
           </div>
         )}
       </div>
+
+      <PublicFooter />
     </div>
   );
 }

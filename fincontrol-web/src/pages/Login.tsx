@@ -4,6 +4,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { MailCheck, Loader2 } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import * as authApi from '../api/auth';
+import PublicFooter from '../components/layout/PublicFooter';
 
 type ViewState =
   | { kind: 'form' }
@@ -231,6 +232,8 @@ export default function Login() {
           </div>
         )}
       </div>
+
+      <PublicFooter />
     </div>
   );
 }
