@@ -32,9 +32,11 @@ app:
     from: ${RESEND_FROM:Savey <no-reply@savey.com.br>}
   frontend-url: ${FRONTEND_URL:https://savey.com.br}
   contact:
-    email: ${CONTACT_EMAIL:fracicorubens@yahoo.com}
+    email: ${CONTACT_EMAIL:contato@savey.com.br}
     cnpj: ${CONTACT_CNPJ:57.443.726/0001-16}
     legal-name: ${CONTACT_LEGAL_NAME:FRANCISCO RUBENS FELIX MARTINS FILHO LTDA}
+    address: ${CONTACT_ADDRESS:R. José Pereira, 411, Centro, Acopiara/CE, CEP 63.560-000}
+    phone: ${CONTACT_PHONE:(88) 98876-6300}
   bot:
     url: ${BOT_URL:http://bot:3000}
     internal-secret: ${INTERNAL_SHARED_SECRET:}

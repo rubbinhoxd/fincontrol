@@ -28,7 +28,7 @@ public class EmailService {
     @Value("${app.frontend-url:https://savey.com.br}")
     private String frontendUrl;
 
-    @Value("${app.contact.email:fracicorubens@yahoo.com}")
+    @Value("${app.contact.email:contato@savey.com.br}")
     private String contactEmail;
 
     @Value("${app.contact.cnpj:57.443.726/0001-16}")
@@ -37,14 +37,26 @@ public class EmailService {
     @Value("${app.contact.legal-name:FRANCISCO RUBENS FELIX MARTINS FILHO LTDA}")
     private String legalName;
 
-    /** Linha de rodapé legal, inserida em todo email transacional. Texto discreto, quebra sozinho no mobile. */
+    @Value("${app.contact.address:R. José Pereira, 411, Centro, Acopiara/CE, CEP 63.560-000}")
+    private String contactAddress;
+
+    @Value("${app.contact.phone:(88) 98876-6300}")
+    private String contactPhone;
+
+    /** Rodapé legal em 2 linhas, inserido em todo email transacional. Texto discreto, quebra sozinho no mobile. */
     private String legalFooter() {
+        String telHref = "+55" + contactPhone.replaceAll("\\D", "");
         return """
                 <p style="margin:6px 0 0;color:#9CA3AF;font-size:11px;line-height:1.5;">
-                  Savey é um produto de %s &middot; CNPJ %s &middot;
+                  Savey é um produto de %s &middot; CNPJ %s
+                </p>
+                <p style="margin:2px 0 0;color:#9CA3AF;font-size:11px;line-height:1.5;">
+                  %s &middot;
+                  <a href="tel:%s" style="color:#9CA3AF;text-decoration:underline;">%s</a>
+                  &middot;
                   <a href="mailto:%s" style="color:#9CA3AF;text-decoration:underline;">%s</a>
                 </p>
-                """.formatted(legalName, cnpj, contactEmail, contactEmail);
+                """.formatted(legalName, cnpj, contactAddress, telHref, contactPhone, contactEmail, contactEmail);
     }
 
     public void sendVerificationEmail(String toEmail, String toName, String token) {
