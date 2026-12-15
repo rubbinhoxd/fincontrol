@@ -34,16 +34,17 @@ public class EmailService {
     @Value("${app.contact.cnpj:57.443.726/0001-16}")
     private String cnpj;
 
-    /** Linhas de rodapé legal, inseridas em todo email transacional. Texto bem discreto. */
+    @Value("${app.contact.legal-name:FRANCISCO RUBENS FELIX MARTINS FILHO LTDA}")
+    private String legalName;
+
+    /** Linha de rodapé legal, inserida em todo email transacional. Texto discreto, quebra sozinho no mobile. */
     private String legalFooter() {
         return """
                 <p style="margin:6px 0 0;color:#9CA3AF;font-size:11px;line-height:1.5;">
-                  CNPJ %s
+                  Savey é um produto de %s &middot; CNPJ %s &middot;
+                  <a href="mailto:%s" style="color:#9CA3AF;text-decoration:underline;">%s</a>
                 </p>
-                <p style="margin:2px 0 0;color:#9CA3AF;font-size:11px;line-height:1.5;">
-                  Contato: <a href="mailto:%s" style="color:#9CA3AF;text-decoration:underline;">%s</a>
-                </p>
-                """.formatted(cnpj, contactEmail, contactEmail);
+                """.formatted(legalName, cnpj, contactEmail, contactEmail);
     }
 
     public void sendVerificationEmail(String toEmail, String toName, String token) {

@@ -34,6 +34,7 @@ app:
   contact:
     email: ${CONTACT_EMAIL:fracicorubens@yahoo.com}
     cnpj: ${CONTACT_CNPJ:57.443.726/0001-16}
+    legal-name: ${CONTACT_LEGAL_NAME:FRANCISCO RUBENS FELIX MARTINS FILHO LTDA}
   bot:
     url: ${BOT_URL:http://bot:3000}
     internal-secret: ${INTERNAL_SHARED_SECRET:}

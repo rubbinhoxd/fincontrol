@@ -1,10 +1,12 @@
 const CONTACT_EMAIL = import.meta.env.VITE_CONTACT_EMAIL || 'fracicorubens@yahoo.com';
 const CNPJ = import.meta.env.VITE_CNPJ || '57.443.726/0001-16';
+const LEGAL_NAME =
+  import.meta.env.VITE_LEGAL_NAME || 'FRANCISCO RUBENS FELIX MARTINS FILHO LTDA';
 
 /**
  * Rodapé discreto exibido em todas as telas públicas (login, cadastro,
  * verificação, reset de senha, unsubscribe). Fica fixo no bottom pra não
- * atrapalhar o conteúdo central.
+ * atrapalhar o conteúdo central e quebra em várias linhas no mobile.
  */
 export default function PublicFooter() {
   return (
@@ -19,11 +21,15 @@ export default function PublicFooter() {
         fontSize: 11,
         fontWeight: 400,
         letterSpacing: '0.01em',
+        lineHeight: 1.5,
+        padding: '0 16px',
         pointerEvents: 'none',
       }}
     >
-      <span>CNPJ {CNPJ}</span>
-      <span style={{ margin: '0 8px', opacity: 0.5 }}>·</span>
+      Savey é um produto de {LEGAL_NAME}
+      <span style={{ margin: '0 6px', opacity: 0.5 }}>·</span>
+      CNPJ {CNPJ}
+      <span style={{ margin: '0 6px', opacity: 0.5 }}>·</span>
       <a
         href={`mailto:${CONTACT_EMAIL}`}
         style={{
